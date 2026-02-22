@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikings Muay Thai — Academia em Manaus | Parque 10</title>
+    <meta name="description"
+        content="Academia de Muay Thai no Parque 10 de Novembro, Manaus-AM. Aula experimental gratuita. Planos a partir de R$179,99. Venha treinar com os Vikings!">
+    <meta name="keywords"
+        content="academia muay thai manaus, muay thai parque 10 manaus, vikings muay thai, aula de muay thai manaus">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --black: #0A0A0A;
+            --black2: #111111;
+            --yellow: #F5D000;
+            --white: #FFFFFF;
+            --gray: #1C1C1C;
+            --green: #25D366;
+            --font-display: 'Black Ops One', cursive;
+            --font-body: 'Barlow', sans-serif
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden
+        }
+
+        h1,
+        h2,
+        h3,
+        .display {
+            font-family: var(--font-display)
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: .04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 128px 128px
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--black);
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            transition: border-color .3s
+        }
+
+        .navbar.scrolled {
+            border-bottom: 2px solid var(--yellow)
+        }
+
+        .navbar-logo {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            color: var(--yellow);
+            letter-spacing: 1px
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 24px;
+            align-items: center
+        }
+
+        .navbar-links a {
+            font-weight: 600;
+            font-size: .875rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            transition: color .2s
+        }
+
+        .navbar-links a:hover {
+            color: var(--yellow)
+        }
+
+        .btn-cta {
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 800;
+            padding: 10px 22px;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            transition: transform .2s, box-shadow .2s;
+            display: inline-block
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(245, 208, 0, .35)
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+            padding: 10px 22px;
+            font-weight: 700;
+            font-size: .85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: all .2s;
+            display: inline-block
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--black)
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all .3s
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 24px 60px;
+            background: var(--black);
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero::before {
+            content: '⛊';
+            position: absolute;
+            font-size: min(50vw, 400px);
+            opacity: .03;
+            color: var(--yellow);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 700;
+            font-size: .75rem;
+            padding: 6px 18px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px
+        }
+
+        .hero h1 span {
+            color: var(--yellow)
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #ccc;
+            max-width: 560px;
+            margin: 0 auto 36px;
+            line-height: 1.6
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 24px
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 12px;
+            letter-spacing: 1px
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+            max-width: 520px;
+            margin: 0 auto 48px
+        }
+
+        .section-yellow {
+            background: var(--yellow);
+            color: var(--black)
+        }
+
+        /* SOBRE */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto 36px
+        }
+
+        .sobre-card {
+            background: var(--gray);
+            padding: 32px 24px;
+            border-radius: 4px;
+            text-align: center;
+            border-top: 3px solid var(--yellow);
+            transition: transform .3s
+        }
+
+        .sobre-card:hover {
+            transform: translateY(-6px)
+        }
+
+        .sobre-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px
+        }
+
+        .sobre-card h3 {
+            font-family: var(--font-body);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            margin-bottom: 8px
+        }
+
+        .sobre-card p {
+            color: #bbb;
+            font-size: .9rem;
+            line-height: 1.5
+        }
+
+        .sobre-text {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: #bbb;
+            line-height: 1.7
+        }
+
+        /* HORÁRIOS */
+        .schedule-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow-x: auto
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .9rem
+        }
+
+        .schedule-table th {
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 800;
+            padding: 12px 10px;
+            text-transform: uppercase;
+            font-size: .8rem;
+            letter-spacing: .5px
+        }
+
+        .schedule-table td {
+            padding: 12px 10px;
+            text-align: center;
+            font-weight: 600
+        }
+
+        .schedule-table td.time {
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 800;
+            text-align: center
+        }
+
+        .schedule-table td.active {
+            background: var(--white);
+            color: var(--black);
+            font-weight: 700
+        }
+
+        .schedule-table td.empty {
+            background: var(--gray);
+            color: #555
+        }
+
+        .schedule-saturday {
+            background: var(--yellow);
+            color: var(--black);
+            text-align: center;
+            font-weight: 800;
+            padding: 14px;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px
+        }
+
+        .schedule-note {
+            text-align: center;
+            color: #888;
+            font-size: .85rem;
+            margin-top: 16px;
+            font-style: italic
+        }
+
+        /* PLANOS */
+        .planos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto
+        }
+
+        .plano-card {
+            background: var(--white);
+            color: var(--black);
+            border-radius: 8px;
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            transition: transform .3s, box-shadow .3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between
+        }
+
+        .plano-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 32px rgba(245, 208, 0, .2)
+        }
+
+        .plano-card.destaque {
+            border: 3px solid var(--yellow);
+            box-shadow: 0 0 24px rgba(245, 208, 0, .15)
+        }
+
+        .plano-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--yellow);
+            color: var(--black);
+            font-weight: 800;
+            font-size: .7rem;
+            padding: 4px 14px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            white-space: nowrap
+        }
+
+        .plano-card h3 {
+            font-family: var(--font-body);
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .plano-card .price {
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 12px 0 4px
+        }
+
+        .plano-card .price small {
+            font-size: .9rem;
+            font-weight: 600
+        }
+
+        .plano-card .desc {
+            color: #555;
+            font-size: .9rem;
+            margin-bottom: 20px
+        }
+
+        .plano-card .tipo {
+            display: inline-block;
+            background: #f0f0f0;
+            font-size: .7rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-bottom: 16px;
+            color: #555;
+            font-weight: 600
+        }
+
+        .btn-plano {
+            background: var(--black);
+            color: var(--yellow);
+            font-weight: 800;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: .8rem;
+            letter-spacing: .5px;
+            transition: all .2s;
+            width: 100%;
+            font-family: var(--font-body)
+        }
+
+        .btn-plano:hover {
+            background: var(--yellow);
+            color: var(--black)
+        }
+
+        .plano-card:last-child {
+            grid-column: 1/-1;
+            max-width: 380px;
+            justify-self: center;
+            width: 100%
+        }
+
+        .planos-note {
+            text-align: center;
+            color: #888;
+            font-size: .85rem;
+            margin-top: 24px;
+            font-style: italic
+        }
+
+        /* FORMULÁRIO */
+        .form-container {
+            max-width: 540px;
+            margin: 0 auto
+        }
+
+        .form-container label {
+            display: block;
+            font-weight: 700;
+            font-size: .85rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .form-container input,
+        .form-container select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--black);
+            background: var(--white);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            margin-bottom: 18px;
+            border-radius: 2px
+        }
+
+        .form-container input:focus,
+        .form-container select:focus {
+            outline: none;
+            border-color: var(--black);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, .15)
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 18px
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: none;
+            margin-bottom: 0
+        }
+
+        .btn-form {
+            background: var(--black);
+            color: var(--yellow);
+            font-weight: 800;
+            padding: 16px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            width: 100%;
+            font-family: var(--font-body);
+            transition: all .2s
+        }
+
+        .btn-form:hover {
+            background: #222;
+            transform: translateY(-2px)
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 32px;
+            font-weight: 700;
+            font-size: 1.2rem
+        }
+
+        /* DEPOIMENTOS */
+        .depo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto
+        }
+
+        .depo-card {
+            background: var(--gray);
+            padding: 28px 24px;
+            border-radius: 4px;
+            border-left: 4px solid var(--yellow);
+            position: relative
+        }
+
+        .depo-card p {
+            font-style: italic;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-size: .95rem
+        }
+
+        .depo-card .author {
+            font-weight: 700;
+            color: var(--yellow);
+            font-size: .85rem
+        }
+
+        /* LOCALIZAÇÃO */
+        .map-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: 3px solid var(--gray);
+            margin-bottom: 20px
+        }
+
+        .loc-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+            margin-top: 16px
+        }
+
+        .loc-info div {
+            text-align: center
+        }
+
+        .loc-info .label {
+            font-size: .75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px
+        }
+
+        .loc-info .value {
+            font-weight: 700;
+            font-size: .95rem
+        }
+
+        .btn-whatsapp-loc {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--green);
+            color: var(--white);
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 99px;
+            margin-top: 20px;
+            font-size: .9rem;
+            transition: transform .2s
+        }
+
+        .btn-whatsapp-loc:hover {
+            transform: scale(1.05)
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--black2);
+            padding: 48px 24px 24px;
+            text-align: center;
+            border-top: 2px solid var(--gray)
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--yellow);
+            margin-bottom: 16px
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap
+        }
+
+        .footer-links a {
+            font-size: .85rem;
+            font-weight: 600;
+            transition: color .2s
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow)
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 20px
+        }
+
+        .footer-social a {
+            font-size: 1.3rem;
+            transition: color .2s
+        }
+
+        .footer-social a:hover {
+            color: var(--yellow)
+        }
+
+        .footer-copy {
+            font-size: .75rem;
+            color: #555
+        }
+
+        /* WHATSAPP FLOAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            background: var(--green);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .4);
+            transition: transform .2s;
+            cursor: pointer
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1)
+        }
+
+        .whatsapp-float svg {
+            width: 28px;
+            height: 28px;
+            fill: white
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .6s ease, transform .6s ease
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            .navbar-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--black);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 2px solid var(--yellow)
+            }
+
+            .navbar-links.open {
+                display: flex
+            }
+
+            .hamburger {
+                display: flex
+            }
+
+            .planos-grid {
+                grid-template-columns: 1fr
+            }
+
+            .plano-card:last-child {
+                max-width: 100%
+            }
+
+            .hero h1 {
+                font-size: 2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="navbar-logo">⚔ VIKINGS MUAY THAI</a>
+        <div class="navbar-links" id="navLinks">
+            <a href="#sobre">Sobre</a>
+            <a href="#horarios">Horários</a>
+            <a href="#planos">Planos</a>
+            <a href="#contato">Contato</a>
+            <a href="#aula-gratis" class="btn-cta">AULA GRÁTIS</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div>
+            <div class="hero-badge">PARQUE 10 DE NOVEMBRO — MANAUS, AM</div>
+            <h1>FORJE SEU CORPO.<br><span>DESPERTE O GUERREIRO.</span></h1>
+            <p>A academia de Muay Thai mais séria de Manaus. Venha fazer sua aula experimental gratuita.</p>
+            <div class="hero-btns">
+                <a href="#aula-gratis" class="btn-cta">AGENDAR AULA GRÁTIS 🥊</a>
+                <a href="#planos" class="btn-outline">VER PLANOS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+        <h2 class="section-title reveal">SOBRE A <span style="color:var(--yellow)">ACADEMIA</span></h2>
+        <p class="section-subtitle reveal">Conheça a Vikings Muay Thai e descubra por que somos referência em Manaus.
+        </p>
+        <div class="sobre-grid">
+            <div class="sobre-card reveal">
+                <div class="icon">🥊</div>
+                <h3>Muay Thai Autêntico</h3>
+                <p>Técnica e tradição tailandesa. Treinos que respeitam a arte marcial milenar com intensidade e
+                    disciplina.</p>
+            </div>
+            <div class="sobre-card reveal">
+                <div class="icon">💪</div>
+                <h3>Para Todos os Níveis</h3>
+                <p>Do iniciante absoluto ao competidor experiente. Turmas organizadas para sua evolução contínua.</p>
+            </div>
+            <div class="sobre-card reveal">
+                <div class="icon">🏆</div>
+                <h3>Resultados Reais</h3>
+                <p>Disciplina, superação e transformação diária. Nossos alunos provam que o treino funciona.</p>
+            </div>
+        </div>
+        <p class="sobre-text reveal">A <strong>Vikings Muay Thai</strong> nasceu da paixão pela arte marcial tailandesa
+            e pela missão de transformar vidas através do esporte. Localizada no coração do <strong>Parque 10 de
+                Novembro</strong>, em Manaus, nossa academia oferece um ambiente acolhedor, treinos sérios e uma
+            comunidade que se fortalece junta a cada round.</p>
+    </section>
+
+    <!-- HORÁRIOS -->
+    <section id="horarios" style="background:var(--black2)">
+        <h2 class="section-title reveal">GRADE DE <span style="color:var(--yellow)">HORÁRIOS</span></h2>
+        <p class="section-subtitle reveal">Confira os horários das aulas e encontre o melhor turno para você.</p>
+        <div class="schedule-wrapper reveal">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>HORÁRIO</th>
+                        <th>SEGUNDA</th>
+                        <th>TERÇA</th>
+                        <th>QUARTA</th>
+                        <th>QUINTA</th>
+                        <th>SEXTA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="time">16H</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                    </tr>
+                    <tr>
+                        <td class="time">17H</td>
+                        <td class="empty">—</td>
+                        <td class="empty">—</td>
+                        <td class="empty">—</td>
+                        <td class="empty">—</td>
+                        <td class="active" style="font-size:.75rem">(cont.)</td>
+                    </tr>
+                    <tr>
+                        <td class="time">18H30</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="empty">—</td>
+                    </tr>
+                    <tr>
+                        <td class="time">19H30</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="active">MUAY THAI</td>
+                        <td class="empty">—</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="schedule-saturday">🟡 SÁBADO — 9H ÀS 10H30</div>
+            <p class="schedule-note">Horários sujeitos a alteração. Confirme via WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section id="planos">
+        <h2 class="section-title reveal">PLANOS <span style="color:var(--yellow)">MENSAIS</span></h2>
+        <p class="section-subtitle reveal">Escolha o plano ideal para o seu ritmo de treino.</p>
+        <div class="planos-grid reveal">
+            <div class="plano-card">
+                <div>
+                    <h3>Plano 1</h3>
+                    <div class="tipo">FIXO</div>
+                    <div class="price">R$ 179<small>,99/mês</small></div>
+                    <p class="desc">2x na semana — dias e horários pré-definidos</p>
+                </div>
+                <button class="btn-plano" onclick="openWhatsApp('Plano 1 (2x semana) - R$179,99')">QUERO ESTE
+                    PLANO</button>
+            </div>
+            <div class="plano-card">
+                <div>
+                    <h3>Plano 2</h3>
+                    <div class="tipo">FIXO</div>
+                    <div class="price">R$ 199<small>,99/mês</small></div>
+                    <p class="desc">3x na semana — dias e horários pré-definidos</p>
+                </div>
+                <button class="btn-plano" onclick="openWhatsApp('Plano 2 (3x semana) - R$199,99')">QUERO ESTE
+                    PLANO</button>
+            </div>
+            <div class="plano-card">
+                <div>
+                    <h3>Plano 3</h3>
+                    <div class="tipo">FIXO</div>
+                    <div class="price">R$ 229<small>,99/mês</small></div>
+                    <p class="desc">5x na semana — dias e horários pré-definidos</p>
+                </div>
+                <button class="btn-plano" onclick="openWhatsApp('Plano 3 (5x semana) - R$229,99')">QUERO ESTE
+                    PLANO</button>
+            </div>
+            <div class="plano-card">
+                <div>
+                    <h3>Plano 4</h3>
+                    <div class="tipo">FLEXÍVEL</div>
+                    <div class="price">R$ 259<small>,99/mês</small></div>
+                    <p class="desc">3x na semana — escolha os dias e horários a cada semana</p>
+                </div>
+                <button class="btn-plano" onclick="openWhatsApp('Plano 4 Flexível (3x semana) - R$259,99')">QUERO ESTE
+                    PLANO</button>
+            </div>
+            <div class="plano-card destaque">
+                <div class="plano-badge">⭐ MELHOR CUSTO-BENEFÍCIO</div>
+                <div>
+                    <h3>Plano 5</h3>
+                    <div class="tipo">FLEXÍVEL</div>
+                    <div class="price">R$ 289<small>,99/mês</small></div>
+                    <p class="desc">5x na semana — escolha os dias e horários a cada semana</p>
+                </div>
+                <button class="btn-plano" onclick="openWhatsApp('Plano 5 Flexível (5x semana) - R$289,99')">QUERO ESTE
+                    PLANO</button>
+            </div>
+        </div>
+        <p class="planos-note">Modalidade: Muay Thai. Aula experimental gratuita disponível.</p>
+    </section>
+
+    <!-- AULA GRÁTIS -->
+    <section id="aula-gratis" class="section-yellow">
+        <h2 class="section-title" style="color:var(--black)">SUA PRIMEIRA AULA É <span
+                style="color:var(--black);text-decoration:underline">GRÁTIS</span></h2>
+        <p class="section-subtitle" style="color:#333">Sem compromisso. Venha conhecer a Vikings e sentir o treino na
+            prática.</p>
+        <div class="form-container" id="formContainer">
+            <form id="aulaForm" onsubmit="return handleForm(event)">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                <label for="whatsapp">WhatsApp</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="(92) 99999-9999" required>
+                <label for="idade">Faixa etária</label>
+                <select id="idade" name="idade" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="Menor de 18">Menor de 18</option>
+                    <option value="18-30">18–30</option>
+                    <option value="31-45">31–45</option>
+                    <option value="46+">46+</option>
+                </select>
+                <label>Já praticou luta antes?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="experiencia" value="Sim" required> Sim</label>
+                    <label><input type="radio" name="experiencia" value="Não"> Não</label>
+                </div>
+                <label for="plano">Plano de interesse</label>
+                <select id="plano" name="plano" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="2x semana">2x na semana</option>
+                    <option value="3x semana">3x na semana</option>
+                    <option value="5x semana">5x na semana</option>
+                    <option value="Flexível">Flexível</option>
+                    <option value="Ainda não sei">Ainda não sei</option>
+                </select>
+                <button type="submit" class="btn-form">QUERO MINHA AULA GRÁTIS 🥊</button>
+            </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+            ✅ Mensagem enviada com sucesso!<br><small style="font-weight:400">Você será redirecionado para o
+                WhatsApp.</small>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" style="background:var(--black2)">
+        <h2 class="section-title reveal">O QUE DIZEM <span style="color:var(--yellow)">NOSSOS ALUNOS</span></h2>
+        <p class="section-subtitle reveal">Histórias reais de quem treina na Vikings.</p>
+        <div class="depo-grid">
+            <div class="depo-card reveal">
+                <p>"Comecei sem experiência nenhuma. Em poucos meses já sentia a diferença no condicionamento e na
+                    confiança."</p>
+                <div class="author">— Lucas M., 8 meses de academia</div>
+            </div>
+            <div class="depo-card reveal">
+                <p>"Professor atencioso, turma unida. É o tipo de lugar que vira família."</p>
+                <div class="author">— Ana Paula R., 1 ano de academia</div>
+            </div>
+            <div class="depo-card reveal">
+                <p>"Treinei em outras academias em Manaus. A Vikings é outro nível de seriedade."</p>
+                <div class="author">— Rafael S., 2 anos de academia</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO -->
+    <section id="contato">
+        <h2 class="section-title reveal">NOSSA <span style="color:var(--yellow)">LOCALIZAÇÃO</span></h2>
+        <p class="section-subtitle reveal">Venha nos visitar no Parque 10.</p>
+        <div class="map-container reveal">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15933.7!2d-60.0217!3d-3.0950!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c056060a562b3%3A0x0!2sParque+10+de+Novembro%2C+Manaus+-+AM!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="loc-info">
+                <div>
+                    <div class="label">Endereço</div>
+                    <div class="value">Parque 10 de Novembro, Manaus – AM</div>
+                </div>
+                <div>
+                    <div class="label">Horários</div>
+                    <div class="value">Seg–Sex: 16h às 21h | Sáb: 9h–10h30</div>
+                </div>
+                <div>
+                    <div class="label">Contato</div>
+                    <div class="value">(92) WhatsApp</div>
+                </div>
+            </div>
+            <a href="https://wa.me/5592999999999?text=Olá!+Quero+saber+mais+sobre+a+Vikings+Muay+Thai!" target="_blank"
+                class="btn-whatsapp-loc">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+                    <path
+                        d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.8-3.5-3-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.3 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 21.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4C2.6 15.4 2 13.7 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10zm0-18.5C7.3 3 3.5 6.8 3.5 12c0 1.7.5 3.4 1.3 4.8l.2.3-.8 3 3.1-.8.3.2c1.4.8 3 1.2 4.7 1.2 5.2 0 9.5-3.8 9.5-8.5S17.2 3 12 3z" />
+                </svg>
+                FALAR VIA WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-logo">⚔ VIKINGS MUAY THAI</div>
+        <div class="footer-links">
+            <a href="#horarios">Horários</a>
+            <a href="#planos">Planos</a>
+            <a href="#aula-gratis">Aula Grátis</a>
+        </div>
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram" title="Instagram">📷</a>
+            <a href="#" aria-label="Facebook" title="Facebook">📘</a>
+            <a href="https://wa.me/5592999999999" target="_blank" aria-label="WhatsApp" title="WhatsApp">💬</a>
+        </div>
+        <p class="footer-copy">© 2025 Vikings Muay Thai. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5592999999999?text=Olá!+Quero+saber+mais+sobre+a+Vikings+Muay+Thai!" target="_blank"
+        class="whatsapp-float" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-1.6-.8-2.7-1.8-3.5-3-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.3 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.6 1.8-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3zM12 21.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.3-.4C2.6 15.4 2 13.7 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10zm0-18.5C7.3 3 3.5 6.8 3.5 12c0 1.7.5 3.4 1.3 4.8l.2.3-.8 3 3.1-.8.3.2c1.4.8 3 1.2 4.7 1.2 5.2 0 9.5-3.8 9.5-8.5S17.2 3 12 3z" />
+        </svg>
+    </a>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Hamburger menu
+        document.getElementById('hamburger').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.navbar-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // WhatsApp mask for phone input
+        const whatsappInput = document.getElementById('whatsapp');
+        whatsappInput.addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').substring(0, 11);
+            if (v.length > 6) v = '(' + v.substring(0, 2) + ') ' + v.substring(2, 7) + '-' + v.substring(7);
+            else if (v.length > 2) v = '(' + v.substring(0, 2) + ') ' + v.substring(2);
+            else if (v.length > 0) v = '(' + v;
+            e.target.value = v;
+        });
+
+        // Form submission
+        function handleForm(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const plano = document.getElementById('plano').value;
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+            const msg = encodeURIComponent(`Olá! Sou ${nome} e quero agendar minha aula experimental gratuita na Vikings Muay Thai! Tenho interesse no plano ${plano}.`);
+            setTimeout(() => {
+                window.open(`https://wa.me/5592999999999?text=${msg}`, '_blank');
+            }, 1500);
+            return false;
+        }
+
+        // WhatsApp from plan buttons
+        function openWhatsApp(plano) {
+            const msg = encodeURIComponent(`Olá! Tenho interesse no ${plano} da Vikings Muay Thai. Pode me enviar mais informações?`);
+            window.open(`https://wa.me/5592999999999?text=${msg}`, '_blank');
+        }
+
+        // Intersection Observer for reveal animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
